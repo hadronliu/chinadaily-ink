@@ -1,0 +1,14 @@
+# 构建产物
+/target
+
+# 本机私密配置
+.env
+
+# 运行日志
+*.log
+
+# 本地生成的预览图（docs/ 下有归档版本）
+/sample.png
+/sample-large.png
+/dashboard.png
+.DS_Store

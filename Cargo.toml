@@ -1,0 +1,33 @@
+[package]
+name = "chinadaily-ink"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "China Daily 头条 → 400×300 墨水屏日报（点阵字体 + 2bpp 灰阶 + Zectrix 推屏）"
+readme = "README.md"
+repository = "https://github.com/hadronliu/chinadaily-ink"
+keywords = ["e-ink", "zectrix", "chinadaily", "news", "epaper"]
+categories = ["command-line-utilities"]
+
+[dependencies]
+# 默认按同级目录的路径依赖；公开使用可改为：
+# zectrix-sdk = { git = "https://github.com/itopinion/zectrix-local-push-sdk" }
+zectrix-sdk = { path = "../zectrix-local-push-sdk" }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+thiserror = "2"
+image = { version = "0.25", default-features = false, features = ["png"] }
+ab_glyph = "0.2"
+
+[dev-dependencies]
+# 集成测试在 loopback 上起假站点，需要 TCP 与异步读写。
+tokio = { version = "1", features = ["net", "io-util"] }
+
+[[bin]]
+name = "chinadaily-ink"
+path = "src/bin/chinadaily_ink.rs"
+
+[[example]]
+name = "sample"
+path = "examples/sample.rs"
